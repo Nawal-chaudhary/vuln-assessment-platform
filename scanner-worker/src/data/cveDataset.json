@@ -1,0 +1,26 @@
+[
+  {
+    "library": "jquery",
+    "pattern": "jquery-([0-2]\\.[0-9]+\\.[0-9]+|3\\.[0-4]\\.[0-9]+)",
+    "cve": "CVE-2020-11022",
+    "severity": "Medium",
+    "description": "Outdated jQuery version (< 3.5.0) vulnerable to DOM XSS via htmlPrefilter.",
+    "remediation": "Upgrade jQuery to version 3.7.1 or later."
+  },
+  {
+    "library": "bootstrap",
+    "pattern": "bootstrap[.-]([0-3]\\.[0-9]+\\.[0-9]+|4\\.[0-3]\\.[0-9]+)",
+    "cve": "CVE-2019-8331",
+    "severity": "Medium",
+    "description": "Outdated Bootstrap version vulnerable to XSS in tooltip/popover data-template.",
+    "remediation": "Upgrade Bootstrap to version 5.3.x or later."
+  },
+  {
+    "library": "angular",
+    "pattern": "angular(?:\\.min)?\\.js.*1\\.[0-9]+\\.[0-9]+",
+    "cve": "CVE-2022-25869",
+    "severity": "High",
+    "description": "End-of-life AngularJS 1.x detected with unpatched XSS vectors.",
+    "remediation": "Migrate from AngularJS 1.x to a supported modern framework."
+  }
+]

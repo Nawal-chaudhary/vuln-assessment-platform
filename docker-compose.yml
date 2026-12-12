@@ -1,0 +1,45 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: fyp_mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - lab_net
+
+  redis:
+    image: redis:7-alpine
+    container_name: fyp_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    networks:
+      - lab_net
+
+  dvwa:
+    image: vulnerables/web-dvwa
+    container_name: fyp_dvwa
+    restart: unless-stopped
+    ports:
+      - "8081:80"
+    networks:
+      - lab_net
+
+  juice-shop:
+    image: bkimminich/juice-shop
+    container_name: fyp_juice_shop
+    restart: unless-stopped
+    ports:
+      - "8082:3000"
+    networks:
+      - lab_net
+
+volumes:
+  mongo_data:
+
+networks:
+  lab_net:
+    driver: bridge
