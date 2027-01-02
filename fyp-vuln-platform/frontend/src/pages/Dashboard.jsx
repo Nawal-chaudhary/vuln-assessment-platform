@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import { LogOut, Play, RefreshCw } from 'lucide-react';
 import api from '../api';
+import { useNavigate } from 'react-router-dom';
 
 export default function Dashboard({ user, onLogout }) {
+  const navigate = useNavigate();
   const [scans, setScans] = useState([]);
   const [targetUrl, setTargetUrl] = useState('http://localhost:8081');
   const [consentConfirmed, setConsentConfirmed] = useState(false);
@@ -124,7 +126,11 @@ export default function Dashboard({ user, onLogout }) {
               </thead>
               <tbody>
                 {scans.map((s) => (
-                  <tr key={s._id}>
+                  <tr
+                    key={s._id}
+                    onClick={() => navigate(`/scans/${s._id}`)}
+                    className="cursor-pointer hover:bg-gray-100"
+                  >
                     <td style={styles.td}>{s.targetUrl}</td>
                     <td style={styles.td}>{s.status}</td>
                     <td style={styles.td}>

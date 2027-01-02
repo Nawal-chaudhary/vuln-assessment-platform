@@ -1,3 +1,4 @@
+import ScanDetails from './pages/ScanDetails';
 import { useEffect, useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import api from './api';
@@ -56,6 +57,12 @@ export default function App() {
             ) : (
               <Navigate to="/login" replace />
             )
+          }
+        />
+        <Route
+          path="/scans/:id"
+          element={
+            user ? <ScanDetails /> : <Navigate to="/login" replace />
           }
         />
       </Routes>
