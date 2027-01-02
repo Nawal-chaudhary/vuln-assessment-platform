@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, Link } from 'react-router-dom';
 import api from '../api';
 
 export default function ScanDetails() {
@@ -71,7 +71,14 @@ export default function ScanDetails() {
               <tbody>
                 {findings.map((f) => (
                   <tr key={f._id} className="border-b border-gray-300">
-                    <td className="py-2 pr-4 font-medium">{f.title || f.type}</td>
+                    <td className="py-2 pr-4 font-medium">
+                      <Link
+                        to={`/findings/${f._id}`}
+                        className="underline hover:text-gray-600 transition"
+                      >
+                        {f.title || f.type}
+                      </Link>
+                    </td>
                     <td className="py-2 pr-4">{f.severity}</td>
                     <td className="py-2 pr-4">{f.endpoint || '-'}</td>
                     <td className="py-2 pr-4">{f.status || 'Open'}</td>

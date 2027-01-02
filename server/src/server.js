@@ -8,6 +8,7 @@ import { Server as SocketIOServer } from 'socket.io';
 import { connectDB } from './config/db.js';
 import authRoutes from './routes/auth.js';
 import scanRoutes from './routes/scans.js';
+import findingRoutes from './routes/findings.js';
 
 await connectDB();
 
@@ -40,6 +41,7 @@ app.get('/api/health', (req, res) => {
 
 app.use('/api/auth', authRoutes);
 app.use('/api/scans', scanRoutes);
+app.use('/api/findings', findingRoutes);
 
 const PORT = process.env.PORT || 5000;
 server.listen(PORT, () => {
