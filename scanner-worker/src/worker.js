@@ -22,6 +22,7 @@ const worker = new Worker(
   'dast-scans',
   async (job) => {
     const { scanId, targetUrl } = job.data;
+    const scanObjectId = new mongoose.Types.ObjectId(scanId);
     const startedAt = new Date();
     console.log(`[Scan ${scanId}] Starting DAST scan on ${targetUrl}`);
 
@@ -67,7 +68,7 @@ const worker = new Worker(
       if (existing && existing.status === 'Fixed') {
         await Finding.findByIdAndUpdate(existing._id, {
           status: 'Re-opened',
-          scanId,
+          scanId: scanObjectId,
           $push: {
             statusHistory: {
               fromStatus: 'Fixed',
@@ -77,14 +78,20 @@ const worker = new Worker(
             },
           },
         });
-      } else if (!existing) {
+      } else if (existing) {
+        await Finding.findByIdAndUpdate(existing._id, {
+          scanId: scanObjectId,
+        });
+      } else {
         await Finding.create({
-          scanId,
+          scanId: scanObjectId,
           targetUrl,
           fingerprint,
           ...item,
           status: 'Open',
-          statusHistory: [{ toStatus: 'Open', note: 'Detected by DAST engine', changedAt: new Date() }],
+          statusHistory: [
+            { toStatus: 'Open', note: 'Detected by DAST engine', changedAt: new Date() },
+          ],
         });
       }
     }
